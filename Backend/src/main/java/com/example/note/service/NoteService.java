@@ -1,12 +1,12 @@
-package com.example.note.Service;
+package com.example.note.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.note.DTO.NoteDTO;
-import com.example.note.Model.Note;
-import com.example.note.Repository.NoteRepo;
+import com.example.note.dto.NoteDTO;
+import com.example.note.model.Note;
+import com.example.note.repository.NoteRepo;
 import jakarta.persistence.EntityNotFoundException;
 
 import java.time.LocalDateTime;

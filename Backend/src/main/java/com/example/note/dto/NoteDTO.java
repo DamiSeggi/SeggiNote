@@ -1,42 +1,38 @@
-package com.example.note.Model;
+package com.example.note.dto;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+import com.example.note.model.Tags;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import io.swagger.v3.oas.annotations.media.Schema;
 
-@Entity
-public class Note {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int noteId;
+@Schema(description = "Data used to create or update a note")
+public class NoteDTO {
+
+    @NotBlank(message = "Title must not be empty")
+    @Schema(description = "Title of the note", example = "Grocery list", requiredMode = Schema.RequiredMode.REQUIRED)
     private String title;
-    @Column(columnDefinition = "LONGTEXT")
+
+    @NotBlank(message = "Content must not be empty")
+    @Schema(description = "Main content of the note", example = "Milk, eggs, bread", requiredMode = Schema.RequiredMode.REQUIRED)
     private String content;
+
     @Enumerated(EnumType.STRING)
+    @Schema(description = "Category tag of the note")
     private Tags tag;
-    private boolean pin = false;
+
+    @Schema(description = "Whether the note is pinned", example = "false")
+    private boolean pin;
+
+    @Schema(description = "Date the note was created or last updated", example = "09:16, 1.7.2026")
     public String date;
 
-    public Note() {}
+    public NoteDTO() {}
 
-    public Note(String title, String content, Tags tag, boolean pin, String date){
+    public NoteDTO(String title, String content, Tags tag){
         this.title = title;
         this.content = content;
         this.tag = tag;
-        this.pin = pin;
-        this.date = date;
-    }
-
-    public int getNoteId() {
-        return noteId;
-    }
-
-    public void setNoteId(int noteId) {
-        this.noteId = noteId;
     }
 
     public String getTitle() {
@@ -78,4 +74,5 @@ public class Note {
     public void setDate(String date){
         this.date = date;
     }
+
 }

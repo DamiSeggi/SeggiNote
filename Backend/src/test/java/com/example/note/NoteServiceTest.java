@@ -14,11 +14,11 @@ import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import com.example.note.DTO.NoteDTO;
-import com.example.note.Model.Note;
-import com.example.note.Model.Tags;
-import com.example.note.Repository.NoteRepo;
-import com.example.note.Service.NoteService;
+import com.example.note.dto.NoteDTO;
+import com.example.note.model.Note;
+import com.example.note.model.Tags;
+import com.example.note.repository.NoteRepo;
+import com.example.note.service.NoteService;
 
 import jakarta.persistence.EntityNotFoundException;
 

@@ -1,6 +1,6 @@
-package com.example.note.Repository;
+package com.example.note.repository;
 
-import com.example.note.Model.Note;
+import com.example.note.model.Note;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

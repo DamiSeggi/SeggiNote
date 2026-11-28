@@ -1,4 +1,4 @@
-package com.example.note.Controller;
+package com.example.note.controller;
 
 import java.util.List;
 
@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.note.Service.NoteService;
-import com.example.note.DTO.NoteDTO;
-import com.example.note.Model.Note;
+import com.example.note.service.NoteService;
+import com.example.note.dto.NoteDTO;
+import com.example.note.model.Note;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
