@@ -1,5 +1,7 @@
 package com.example.note.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -7,28 +9,41 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 
 @Entity
 public class Note {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int noteId;
+
     private String title;
+
     @Column(columnDefinition = "LONGTEXT")
     private String content;
+
     @Enumerated(EnumType.STRING)
     private Tags tag;
+
     private boolean pin = false;
-    public String date;
+
+    private LocalDateTime date;
 
     public Note() {}
 
-    public Note(String title, String content, Tags tag, boolean pin, String date){
+    public Note(String title, String content, Tags tag, boolean pin, LocalDateTime date) {
         this.title = title;
         this.content = content;
         this.tag = tag;
         this.pin = pin;
         this.date = date;
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void updateTimestamp() {
+        this.date = LocalDateTime.now();
     }
 
     public int getNoteId() {
@@ -63,7 +78,7 @@ public class Note {
         this.tag = tag;
     }
 
-    public boolean getPin (){
+    public boolean getPin() {
         return pin;
     }
 
@@ -71,11 +86,11 @@ public class Note {
         this.pin = pin;
     }
 
-    public String getDate(){
+    public LocalDateTime getDate() {
         return date;
     }
 
-    public void setDate(String date){
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 }

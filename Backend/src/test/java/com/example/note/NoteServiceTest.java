@@ -1,5 +1,6 @@
 package com.example.note;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,7 +34,7 @@ class NoteServiceTest {
 
     @Test
     void getAllNotesTest() {
-        List<Note> notes = List.of(new Note("1", "Title", Tags.WORK, false, "1.1.2000"));
+        List<Note> notes = List.of(new Note("1", "Title", Tags.WORK, false, LocalDateTime.now()));
 
         when(repo.findAll()).thenReturn(notes);
 
@@ -43,8 +44,8 @@ class NoteServiceTest {
     }
 
     @Test
-    void getNoteTest(){
-        Note note = new Note("1", "1", Tags.WORK, false, "1.1.2000");
+    void getNoteTest() {
+        Note note = new Note("1", "1", Tags.WORK, false, LocalDateTime.now());
 
         when(repo.findById(0)).thenReturn(Optional.of(note));
 
@@ -54,17 +55,16 @@ class NoteServiceTest {
     }
 
     @Test 
-    void getNoteNotFoundTest(){
+    void getNoteNotFoundTest() {
         when(repo.findById(0)).thenReturn(Optional.empty());
 
         assertThrows(EntityNotFoundException.class, () -> service.getNote(0));
     }
 
     @Test 
-    void createNoteTest(){
+    void createNoteTest() {
         NoteDTO dto = new NoteDTO("1", "1", Tags.WORK);
-
-        Note note = new Note("1", "1", Tags.WORK, false, "1.1.200");
+        Note note = new Note("1", "1", Tags.WORK, false, LocalDateTime.now());
 
         when(repo.save(any(Note.class))).thenReturn(note);
 
@@ -74,8 +74,8 @@ class NoteServiceTest {
     }
 
     @Test 
-    void deleteNoteTest(){
-        Note note = new Note("1", "1", Tags.WORK, false, "1.1.2000");
+    void deleteNoteTest() {
+        Note note = new Note("1", "1", Tags.WORK, false, LocalDateTime.now());
         
         when(repo.findById(0)).thenReturn(Optional.of(note));
 
@@ -85,16 +85,16 @@ class NoteServiceTest {
     }
 
     @Test 
-    void deleteNoteNotFoundTest(){
+    void deleteNoteNotFoundTest() {
         when(repo.findById(0)).thenReturn(Optional.empty());
 
         assertThrows(EntityNotFoundException.class, () -> service.deleteNote(0));
     }
 
     @Test
-    void updateNoteTest(){
+    void updateNoteTest() {
         NoteDTO dto = new NoteDTO("Updated Title", "Updated Content", Tags.PERSONAL);
-        Note note = new Note("1", "1", Tags.WORK, false, "1.1.2000");
+        Note note = new Note("1", "1", Tags.WORK, false, LocalDateTime.now());
 
         when(repo.findById(0)).thenReturn(Optional.of(note));
         when(repo.save(any(Note.class))).thenReturn(note);
@@ -105,7 +105,7 @@ class NoteServiceTest {
     }
 
     @Test 
-    void updateNoteNotFoundTest(){
+    void updateNoteNotFoundTest() {
         NoteDTO dto = new NoteDTO("Title", "Content", Tags.WORK);
         
         when(repo.findById(0)).thenReturn(Optional.empty());
@@ -113,4 +113,3 @@ class NoteServiceTest {
         assertThrows(EntityNotFoundException.class, () -> service.updateNote(dto, 0));
     }
 }
-
