@@ -3,7 +3,7 @@ FROM eclipse-temurin:21-jdk-alpine AS builder
 
 WORKDIR /app
 
-# Maven Wrapper und pom.xml zuerst (Layer-Caching)
+# Copy Maven wrapper and pom.xml first (layer caching)
 COPY mvnw .
 COPY .mvn .mvn
 COPY pom.xml .
@@ -11,7 +11,7 @@ COPY pom.xml .
 RUN chmod +x mvnw
 RUN ./mvnw dependency:go-offline -B
 
-# Source code bauen
+# Build source code
 COPY src ./src
 RUN ./mvnw clean package -DskipTests -B
 
